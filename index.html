@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angel Beauty Salon | Premium Beauty & Wellness</title>
+    <meta name="description" content="Angel Beauty Salon - Premium beauty parlour with multiple locations. Book your appointment for hair styling, makeup, bridal services and more.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Flatpickr for date/time picker -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'angel-pink': '#E8B4B8',
+                        'angel-pink-light': '#F5E6E8',
+                        'angel-pink-dark': '#D4949A',
+                        'angel-gold': '#C9A962',
+                        'angel-gold-light': '#E8D9B5',
+                        'angel-dark': '#2D2D2D',
+                        'angel-gray': '#6B6B6B',
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'poppins': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F5E6E8;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #E8B4B8;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4949A;
+        }
+        
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #E8B4B8 0%, #C9A962 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Gold Gradient */
+        .gold-gradient {
+            background: linear-gradient(135deg, #C9A962 0%, #E8D9B5 50%, #C9A962 100%);
+        }
+        
+        /* Pink Gradient */
+        .pink-gradient {
+            background: linear-gradient(135deg, #E8B4B8 0%, #F5E6E8 100%);
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #E8B4B8 0%, #D4949A 100%);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(232, 180, 184, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(232, 180, 184, 0.6);
+        }
+        
+        .btn-outline {
+            border: 2px solid #C9A962;
+            color: #C9A962;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline:hover {
+            background: #C9A962;
+            color: white;
+        }
+        
+        /* Hero Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Shimmer Effect */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .shimmer {
+            background: linear-gradient(90deg, #F5E6E8 25%, #fff 50%, #F5E6E8 75%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        /* Section Padding */
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 60px 0;
+            }
+        }
+        
+        /* Card Hover Effect */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Navigation Active */
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #C9A962;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Service Card */
+        .service-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .service-card:hover::before {
+            left: 100%;
+        }
+        
+        /* Gallery Grid */
+        .gallery-item {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Testimonial Card */
+        .testimonial-card {
+            background: linear-gradient(145deg, #fff 0%, #F5E6E8 100%);
+        }
+        
+        /* Booking Steps */
+        .step-indicator {
+            position: relative;
+        }
+        
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #E8B4B8;
+            z-index: 0;
+        }
+        
+        .step-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #F5E6E8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #6B6B6B;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        
+        .step-dot.active {
+            background: linear-gradient(135deg, #E8B4B8 0%, #D4949A 100%);
+            color: white;
+        }
+        
+        .step-dot.completed {
+            background: #C9A962;
+            color: white;
+        }
+        
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 45px;
+            height: 45px;
+            background: #C9A962;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Time Slot */
+        .time-slot {
+            padding: 10px 15px;
+            border: 1px solid #E8B4B8;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .time-slot:hover {
+            background: #F5E6E8;
+        }
+        
+        .time-slot.selected {
+            background: linear-gradient(135deg, #E8B4B8 0%, #D4949A 100%);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .time-slot.unavailable {
+            background: #f0f0f0;
+            color: #999;
+            cursor: not-allowed;
+        }
+        
+        /* Staff Card */
+        .staff-card {
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .staff-card:hover {
+            border-color: #E8B4B8;
+        }
+        
+        .staff-card.selected {
+            border-color: #C9A962;
+            background: linear-gradient(145deg, #fff 0%, #E8D9B5 100%);
+        }
+        
+        /* Location Card */
+        .location-card {
+            transition: all 0.3s ease;
+        }
+        
+        .location-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 100px;
+            background: #C9A962;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="bg-white">
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/95 backdrop-blur-md shadow-sm z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center">
+                        <span class="text-white font-playfair text-xl font-bold">A</span>
+                    </div>
+                    <div>
+                        <h1 class="font-playfair text-xl font-semibold text-angel-dark">Angel Beauty</h1>
+                        <p class="text-xs text-angel-gray">Premium Salon</p>
+                    </div>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-angel-dark hover:text-angel-pink-dark transition-colors">Home</a>
+                    <a href="#about" class="nav-link text-angel-dark hover:text-angel-pink-dark transition-colors">About</a>
+                    <a href="#services" class="nav-link text-angel-dark hover:text-angel-pink-dark transition-colors">Services</a>
+                    <a href="#gallery" class="nav-link text-angel-dark hover:text-angel-pink-dark transition-colors">Gallery</a>
+                    <a href="#testimonials" class="nav-link text-angel-dark hover:text-angel-pink-dark transition-colors">Reviews</a>
+                    <a href="#locations" class="nav-link text-angel-dark hover:text-angel-pink-dark transition-colors">Locations</a>
+                    <a href="#contact" class="nav-link text-angel-dark hover:text-angel-pink-dark transition-colors">Contact</a>
+                    <button onclick="openBookingModal()" class="btn-primary">
+                        Book Now
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-angel-dark" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-0 right-0 w-80 h-full bg-white shadow-2xl md:hidden" id="mobileMenu">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="font-playfair text-xl font-semibold">Menu</h2>
+                    <button onclick="toggleMobileMenu()" class="text-angel-gray hover:text-angel-dark">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <a href="#home" onclick="toggleMobileMenu()" class="block py-2 text-angel-dark hover:text-angel-pink-dark">Home</a>
+                    <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-angel-dark hover:text-angel-pink-dark">About</a>
+                    <a href="#services" onclick="toggleMobileMenu()" class="block py-2 text-angel-dark hover:text-angel-pink-dark">Services</a>
+                    <a href="#gallery" onclick="toggleMobileMenu()" class="block py-2 text-angel-dark hover:text-angel-pink-dark">Gallery</a>
+                    <a href="#testimonials" onclick="toggleMobileMenu()" class="block py-2 text-angel-dark hover:text-angel-pink-dark">Reviews</a>
+                    <a href="#locations" onclick="toggleMobileMenu()" class="block py-2 text-angel-dark hover:text-angel-pink-dark">Locations</a>
+                    <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 text-angel-dark hover:text-angel-pink-dark">Contact</a>
+                    <button onclick="openBookingModal(); toggleMobileMenu();" class="btn-primary w-full mt-4">
+                        Book Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 bg-gradient-to-br from-angel-pink-light via-white to-angel-gold-light opacity-50"></div>
+        <div class="absolute top-20 right-0 w-96 h-96 bg-angel-pink opacity-20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 left-0 w-80 h-80 bg-angel-gold opacity-20 rounded-full blur-3xl"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div data-aos="fade-right" data-aos-duration="1000">
+                    <div class="inline-block bg-angel-pink-light px-4 py-2 rounded-full mb-4">
+                        <span class="text-angel-pink-dark text-sm font-medium">
+                            <i class="fas fa-star text-angel-gold mr-2"></i>Premium Beauty Experience
+                        </span>
+                    </div>
+                    <h1 class="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-angel-dark leading-tight mb-6">
+                        Reveal Your <span class="text-gradient">Natural Beauty</span> With Us
+                    </h1>
+                    <p class="text-angel-gray text-lg mb-8 max-w-lg">
+                        Experience world-class beauty treatments at Angel Beauty Salon. Our expert stylists and premium products ensure you leave feeling confident and beautiful.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="openBookingModal()" class="btn-primary">
+                            <i class="fas fa-calendar-alt mr-2"></i>Book Appointment
+                        </button>
+                        <a href="#gallery" class="btn-outline">
+                            <i class="fas fa-images mr-2"></i>View Gallery
+                        </a>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-angel-pink-light">
+                        <div>
+                            <h3 class="font-playfair text-3xl font-bold text-angel-dark">15+</h3>
+                            <p class="text-angel-gray text-sm">Years Experience</p>
+                        </div>
+                        <div>
+                            <h3 class="font-playfair text-3xl font-bold text-angel-dark">50K+</h3>
+                            <p class="text-angel-gray text-sm">Happy Clients</p>
+                        </div>
+                        <div>
+                            <h3 class="font-playfair text-3xl font-bold text-angel-dark">4.9</h3>
+                            <p class="text-angel-gray text-sm">Rating</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Content - Hero Image -->
+                <div class="relative" data-aos="fade-left" data-aos-duration="1000">
+                    <div class="relative float-animation">
+                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Angel Beauty Salon Interior" 
+                             class="rounded-3xl shadow-2xl w-full max-w-lg mx-auto">
+                        
+                        <!-- Floating Cards -->
+                        <div class="absolute -left-8 top-1/4 bg-white p-4 rounded-2xl shadow-lg float-animation" style="animation-delay: 0.5s;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full gold-gradient flex items-center justify-center">
+                                    <i class="fas fa-spa text-white text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-angel-dark">Premium Spa</p>
+                                    <p class="text-xs text-angel-gray">Relax & Rejuvenate</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -right-4 bottom-1/4 bg-white p-4 rounded-2xl shadow-lg float-animation" style="animation-delay: 1s;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full pink-gradient flex items-center justify-center">
+                                    <i class="fas fa-cut text-white text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-angel-dark">Expert Stylists</p>
+                                    <p class="text-xs text-angel-gray">15+ Years Experience</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave Divider -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" class="w-full">
+                <path fill="#fff" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Bar -->
+    <section class="bg-angel-pink-light py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="flex items-center gap-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm">
+                        <i class="fas fa-calendar-check text-angel-pink-dark text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-angel-dark text-sm">Easy Online Booking</h4>
+                        <p class="text-xs text-angel-gray">Book 24/7 from anywhere</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm">
+                        <i class="fas fa-map-marker-alt text-angel-pink-dark text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-angel-dark text-sm">Multiple Locations</h4>
+                        <p class="text-xs text-angel-gray">Convenient for you</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm">
+                        <i class="fas fa-user-tie text-angel-pink-dark text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-angel-dark text-sm">Expert Staff</h4>
+                        <p class="text-xs text-angel-gray">Certified professionals</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm">
+                        <i class="fas fa-award text-angel-pink-dark text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-angel-dark text-sm">Premium Quality</h4>
+                        <p class="text-xs text-angel-gray">Top brands & products</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="relative" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="About Angel Beauty Salon" 
+                         class="rounded-3xl shadow-2xl w-full">
+                    <div class="absolute -bottom-6 -right-6 bg-angel-gold text-white p-6 rounded-2xl shadow-lg">
+                        <p class="font-playfair text-4xl font-bold">15+</p>
+                        <p class="text-sm">Years of Excellence</p>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left">
+                    <span class="text-angel-pink-dark font-medium">About Us</span>
+                    <h2 class="font-playfair text-3xl md:text-4xl font-bold text-angel-dark mt-2 mb-6">
+                        Where Beauty Meets <span class="text-gradient">Luxury</span>
+                    </h2>
+                    <p class="text-angel-gray mb-6 leading-relaxed">
+                        Welcome to Angel Beauty Salon, where we've been transforming beauty dreams into reality for over 15 years. Our journey began with a simple vision: to provide premium beauty services that make every client feel like an angel.
+                    </p>
+                    <p class="text-angel-gray mb-8 leading-relaxed">
+                        Today, we operate multiple locations across the city, each offering the same standard of excellence. Our team of certified professionals uses only the finest products and latest techniques to ensure you receive the best possible care.
+                    </p>
+                    
+                    <!-- Values -->
+                    <div class="grid sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-full bg-angel-pink-light flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-heart text-angel-pink-dark"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-angel-dark">Client-First Approach</h4>
+                                <p class="text-sm text-angel-gray">Your satisfaction is our priority</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-full bg-angel-gold-light flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-gem text-angel-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-angel-dark">Premium Quality</h4>
+                                <p class="text-sm text-angel-gray">Only top-tier products</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-full bg-angel-pink-light flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-lightbulb text-angel-pink-dark"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-angel-dark">Innovation</h4>
+                                <p class="text-sm text-angel-gray">Latest techniques & trends</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-full bg-angel-gold-light flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-shield-alt text-angel-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-angel-dark">Trust & Safety</h4>
+                                <p class="text-sm text-angel-gray">Hygienic & secure environment</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="btn-outline">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-padding bg-gradient-to-b from-white to-angel-pink-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-angel-pink-dark font-medium">Our Services</span>
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold text-angel-dark mt-2">
+                    Premium Beauty Treatments
+                </h2>
+                <p class="text-angel-gray mt-4 max-w-2xl mx-auto">
+                    From hair styling to bridal makeup, we offer a comprehensive range of beauty services tailored to your needs.
+                </p>
+            </div>
+            
+            <!-- Service Categories -->
+            <div class="flex flex-wrap justify-center gap-4 mb-10" data-aos="fade-up">
+                <button onclick="filterServices('all')" class="service-filter active px-6 py-2 rounded-full bg-angel-dark text-white transition-all">
+                    All Services
+                </button>
+                <button onclick="filterServices('hair')" class="service-filter px-6 py-2 rounded-full bg-white text-angel-gray hover:bg-angel-pink-light transition-all">
+                    Hair
+                </button>
+                <button onclick="filterServices('makeup')" class="service-filter px-6 py-2 rounded-full bg-white text-angel-gray hover:bg-angel-pink-light transition-all">
+                    Makeup
+                </button>
+                <button onclick="filterServices('skin')" class="service-filter px-6 py-2 rounded-full bg-white text-angel-gray hover:bg-angel-pink-light transition-all">
+                    Skin Care
+                </button>
+                <button onclick="filterServices('bridal')" class="service-filter px-6 py-2 rounded-full bg-white text-angel-gray hover:bg-angel-pink-light transition-all">
+                    Bridal
+                </button>
+            </div>
+            
+            <!-- Services Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Hair Service -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-lg card-hover" data-aos="fade-up" data-aos-delay="100" data-category="hair">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-200 flex items-center justify-center mb-4">
+                        <i class="fas fa-cut text-2xl text-amber-700"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold text-angel-dark mb-2">Hair Styling</h3>
+                    <p class="text-angel-gray text-sm mb-4">Professional haircuts, styling, and treatments for all hair types.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-angel-pink-dark font-semibold">₹500 - ₹2000</span>
+                        <span class="text-xs text-angel-gray bg-angel-pink-light px-3 py-1 rounded-full">30-90 min</span>
+                    </div>
+                    <button onclick="openServiceBooking('Hair Styling', '500-2000')" class="w-full mt-4 py-2 border border-angel-pink-dark text-angel-pink-dark rounded-full hover:bg-angel-pink-dark hover:text-white transition-all text-sm">
+                        Book Now
+                    </button>
+                </div>
+                
+                <!-- Hair Coloring -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-lg card-hover" data-aos="fade-up" data-aos-delay="150" data-category="hair">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center mb-4">
+                        <i class="fas fa-palette text-2xl text-purple-700"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold text-angel-dark mb-2">Hair Coloring</h3>
+                    <p class="text-angel-gray text-sm mb-4">Premium hair coloring, highlights, balayage, and ombre treatments.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-angel-pink-dark font-semibold">₹1500 - ₹8000</span>
+                        <span class="text-xs text-angel-gray bg-angel-pink-light px-3 py-1 rounded-full">60-180 min</span>
+                    </div>
+                    <button onclick="openServiceBooking('Hair Coloring', '1500-8000')" class="w-full mt-4 py-2 border border-angel-pink-dark text-angel-pink-dark rounded-full hover:bg-angel-pink-dark hover:text-white transition-all text-sm">
+                        Book Now
+                    </button>
+                </div>
+                
+                <!-- Bridal Makeup -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-lg card-hover" data-aos="fade-up" data-aos-delay="200" data-category="bridal">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center mb-4">
+                        <i class="fas fa-gem text-2xl text-pink-700"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl-angel-dark mb font-semibold text-2">Bridal Makeup</h3>
+                    <p class="text-angel-gray text-sm mb-4">Complete bridal makeup package with trial session and wedding day coverage.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-angel-pink-dark font-semibold">₹15000 - ₹50000</span>
+                        <span class="text-xs text-angel-gray bg-angel-pink-light px-3 py-1 rounded-full">2-4 hours</span>
+                    </div>
+                    <button onclick="openServiceBooking('Bridal Makeup', '15000-50000')" class="w-full mt-4 py-2 border border-angel-pink-dark text-angel-pink-dark rounded-full hover:bg-angel-pink-dark hover:text-white transition-all text-sm">
+                        Book Now
+                    </button>
+                </div>
+                
+                <!-- Party Makeup -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-lg card-hover" data-aos="fade-up" data-aos-delay="250" data-category="makeup">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-100 to-rose-200 flex items-center justify-center mb-4">
+                        <i class="fas fa lipstick text-2xl text-rose-700"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold text-angel-dark mb-2">Party Makeup</h3>
+                    <p class="text-angel-gray text-sm mb-4">Glamorous makeup for parties, events, and special occasions.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-angel-pink-dark font-semibold">₹2000 - ₹8000</span>
+                        <span class="text-xs text-angel-gray bg-angel-pink-light px-3 py-1 rounded-full">45-90 min</span>
+                    </div>
+                    <button onclick="openServiceBooking('Party Makeup', '2000-8000')" class="w-full mt-4 py-2 border border-angel-pink-dark text-angel-pink-dark rounded-full hover:bg-angel-pink-dark hover:text-white transition-all text-sm">
+                        Book Now
+                    </button>
+                </div>
+                
+                <!-- Facial Treatment -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-lg card-hover" data-aos="fade-up" data-aos-delay="300" data-category="skin">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center mb-4">
+                        <i class="fas fa-spa text-2xl text-green-700"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold text-angel-dark mb-2">Facial Treatment</h3>
+                    <p class="text-angel-gray text-sm mb-4">Rejuvenating facials with premium products for glowing skin.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-angel-pink-dark font-semibold">₹1000 - ₹5000</span>
+                        <span class="text-xs text-angel-gray bg-angel-pink-light px-3 py-1 rounded-full">45-60 min</span>
+                    </div>
+                    <button onclick="openServiceBooking('Facial Treatment', '1000-5000')" class="w-full mt-4 py-2 border border-angel-pink-dark text-angel-pink-dark rounded-full hover:bg-angel-pink-dark hover:text-white transition-all text-sm">
+                        Book Now
+                    </button>
+                </div>
+                
+                <!-- Bridal Package -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-lg card-hover" data-aos="fade-up" data-aos-delay="350" data-category="bridal">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-angel-gold-light to-angel-gold flex items-center justify-center mb-4">
+                        <i class="fas fa-crown text-2xl text-white"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold text-angel-dark mb-2">Full Bridal Package</h3>
+                    <p class="text-angel-gray text-sm mb-4">Complete bridal package including makeup, hair, saree draping & more.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-angel-pink-dark font-semibold">₹25000 - ₹75000</span>
+                        <span class="text-xs text-angel-gray bg-angel-pink-light px-3 py-1 rounded-full">Full Day</span>
+                    </div>
+                    <button onclick="openServiceBooking('Full Bridal Package', '25000-75000')" class="w-full mt-4 py-2 border border-angel-pink-dark text-angel-pink-dark rounded-full hover:bg-angel-pink-dark hover:text-white transition-all text-sm">
+                        Book Now
+                    </button>
+                </div>
+                
+                <!-- Hair Spa -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-lg card-hover" data-aos="fade-up" data-aos-delay="400" data-category="hair">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-100 to-teal-200 flex items-center justify-center mb-4">
+                        <i class="fas fa-feather-alt text-2xl text-teal-700"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold text-angel-dark mb-2">Hair Spa & Treatment</h3>
+                    <p class="text-angel-gray text-sm mb-4">Deep conditioning and spa treatments for healthy, shiny hair.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-angel-pink-dark font-semibold">₹800 - ₹3000</span>
+                        <span class="text-xs text-angel-gray bg-angel-pink-light px-3 py-1 rounded-full">30-60 min</span>
+                    </div>
+                    <button onclick="openServiceBooking('Hair Spa', '800-3000')" class="w-full mt-4 py-2 border border-angel-pink-dark text-angel-pink-dark rounded-full hover:bg-angel-pink-dark hover:text-white transition-all text-sm">
+                        Book Now
+                    </button>
+                </div>
+                
+                <!-- Manicure & Pedicure -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-lg card-hover" data-aos="fade-up" data-aos-delay="450" data-category="skin">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-100 to-indigo-200 flex items-center justify-center mb-4">
+                        <i class="fas fa-hand-sparkles text-2xl text-indigo-700"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold text-angel-dark mb-2">Manicure & Pedicure</h3>
+                    <p class="text-angel-gray text-sm mb-4">Luxurious nail care with massage and polish.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-angel-pink-dark font-semibold">₹500 - ₹2000</span>
+                        <span class="text-xs text-angel-gray bg-angel-pink-light px-3 py-1 rounded-full">30-60 min</span>
+                    </div>
+                    <button onclick="openServiceBooking('Manicure & Pedicure', '500-2000')" class="w-full mt-4 py-2 border border-angel-pink-dark text-angel-pink-dark rounded-full hover:bg-angel-pink-dark hover:text-white transition-all text-sm">
+                        Book Now
+                    </button>
+                </div>
+                
+                <!-- Mehandi -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-lg card-hover" data-aos="fade-up" data-aos-delay="500" data-category="bridal">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-100 to-orange-200 flex items-center justify-center mb-4">
+                        <i class="fas fa-pen-fancy text-2xl text-orange-700"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold text-angel-dark mb-2">Mehandi / Henna</h3>
+                    <p class="text-angel-gray text-sm mb-4">Beautiful bridal and festival mehandi designs.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-angel-pink-dark font-semibold">₹500 - ₹5000</span>
+                        <span class="text-xs text-angel-gray bg-angel-pink-light px-3 py-1 rounded-full">30-180 min</span>
+                    </div>
+                    <button onclick="openServiceBooking('Mehandi', '500-5000')" class="w-full mt-4 py-2 border border-angel-pink-dark text-angel-pink-dark rounded-full hover:bg-angel-pink-dark hover:text-white transition-all text-sm">
+                        Book Now
+                    </button>
+                </div>
+            </div>
+            
+            <!-- View All Services Button -->
+            <div class="text-center mt-12" data-aos="fade-up">
+                <button class="btn-outline">
+                    View All Services <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-angel-pink-dark font-medium">Our Gallery</span>
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold text-angel-dark mt-2">
+                    Beautiful Transformations
+                </h2>
+                <p class="text-angel-gray mt-4 max-w-2xl mx-auto">
+                    Explore our portfolio of stunning makeovers, bridal looks, and salon ambiance.
+                </p>
+            </div>
+            
+            <!-- Gallery Filter -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8" data-aos="fade-up">
+                <button onclick="filterGallery('all')" class="gallery-filter active px-5 py-2 rounded-full bg-angel-dark text-white transition-all text-sm">
+                    All
+                </button>
+                <button onclick="filterGallery('bridal')" class="gallery-filter px-5 py-2 rounded-full bg-angel-pink-light text-angel-gray hover:bg-angel-pink-dark hover:text-white transition-all text-sm">
+                    Bridal
+                </button>
+                <button onclick="filterGallery('hair')" class="gallery-filter px-5 py-2 rounded-full bg-angel-pink-light text-angel-gray hover:bg-angel-pink-dark hover:text-white transition-all text-sm">
+                    Hair
+                </button>
+                <button onclick="filterGallery('makeup')" class="gallery-filter px-5 py-2 rounded-full bg-angel-pink-light text-angel-gray hover:bg-angel-pink-dark hover:text-white transition-all text-sm">
+                    Makeup
+                </button>
+                <button onclick="filterGallery('salon')" class="gallery-filter px-5 py-2 rounded-full bg-angel-pink-light text-angel-gray hover:bg-angel-pink-dark hover:text-white transition-all text-sm">
+                    Salon
+                </button>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="100" data-category="bridal">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Bridal Makeup" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-medium">Bridal Makeup</span>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="150" data-category="hair">
+                    <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Hair Styling" class="w-full h-64 object-cover">
+                </div>
+                
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="200" data-category="makeup">
+                    <img src="https://images.unsplash.com/photo-1487412947147-5cebf96a990c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Party Makeup" class="w-full h-64 object-cover">
+                </div>
+                
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="250" data-category="salon">
+                    <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Salon Interior" class="w-full h-64 object-cover">
+                </div>
+                
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="300" data-category="bridal">
+                    <img src="https://images.unsplash.com/photo-1596906663291-737eb5c76071?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Bridal Hairstyle" class="w-full h-64 object-cover">
+                </div>
+                
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="350" data-category="hair">
+                    <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Hair Color" class="w-full h-64 object-cover">
+                </div>
+                
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="400" data-category="makeup">
+                    <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Natural Makeup" class="w-full h-64 object-cover">
+                </div>
+                
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="450" data-category="salon">
+                    <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Salon Ambiance" class="w-full h-64 object-cover">
+                </div>
+            </div>
+            
+            <!-- View More Button -->
+            <div class="text-center mt-10" data-aos="fade-up">
+                <button class="btn-primary">
+                    <i class="fas fa-instagram mr-2"></i>Follow Us on Instagram
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section-padding bg-gradient-to-b from-angel-pink-light to-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-angel-pink-dark font-medium">Testimonials</span>
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold text-angel-dark mt-2">
+                    What Our Clients Say
+                </h2>
+                <p class="text-angel-gray mt-4 max-w-2xl mx-auto">
+                    We take pride in making every client feel beautiful and confident. Here's what they have to say.
+                </p>
+            </div>
+            
+            <!-- Testimonials Carousel -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card rounded-2xl p-6 shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-angel-gold"></i>
+                        <i class="fas fa-star text-angel-gold"></i>
+                        <i class="fas fa-star text-angel-gold"></i>
+                        <i class="fas fa-star text-angel-gold"></i>
+                        <i class="fas fa-star text-angel-gold"></i>
+                    </div>
+                    <p class="text-angel-gray mb-6 italic">
+                        "Absolutely loved my experience at Angel Beauty! The bridal makeup was flawless and lasted throughout my wedding. The staff was so professional and made me feel like a princess."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                             alt="Priya Sharma" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-semibold text-angel-dark">Priya Sharma</h4>
+                            <p class="text-xs text-angel-gray">Bridal Makeup</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card rounded-2xl p-6 shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-angel-gold"></i>
+                        <i class="fas fa-star text-angel-gold"></i>
+                        <i class="fas fa-star text-angel-gold"></i>
+                        <i class="fas fa-star text-angel-gold"></i>
+                        <i class="fas fa-star text-angel-gold"></i>
+                    </div>
+                    <p class="text-angel-gray mb-6 italic">
+                        "I've been coming to Angel Beauty for years and they never disappoint. The hair coloring is always perfect and the stylists really listen to what you want."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                             alt="Anjali Patel" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-semibold text-angel-dark">Anjali Patel</h4>
+                            <p class="text-xs text-angel-gray">Hair Services</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card rounded-2xl p-6 shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-angel-gold"></i>
+                        <i class="fas fa-star text-angel-gold"></i>
+                        <i class="fas fa-star text-angel-gold"></i>
+                        <i class="fas fa-star text-angel-gold"></i>
+                        <i class="fas fa-star-half-alt text-angel-gold"></i>
+                    </div>
+                    <p class="text-angel-gray mb-6 italic">
+                        "The best salon in the city! Clean environment, friendly staff, and amazing results. I always recommend Angel Beauty to all my friends."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                             alt="Rahul Verma" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-semibold text-angel-dark">Rahul Verma</h4>
+                            <p class="text-xs text-angel-gray">Regular Client</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Rating Summary -->
+            <div class="mt-12 bg-white rounded-3xl p-8 shadow-lg" data-aos="fade-up">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="text-center">
+                        <div class="text-5xl font-playfair font-bold text-angel-dark mb-2">4.9</div>
+                        <div class="flex justify-center gap-1 mb-2">
+                            <i class="fas fa-star text-angel-gold"></i>
+                            <i class="fas fa-star text-angel-gold"></i>
+                            <i class="fas fa-star text-angel-gold"></i>
+                            <i class="fas fa-star text-angel-gold"></i>
+                            <i class="fas fa-star text-angel-gold"></i>
+                        </div>
+                        <p class="text-angel-gray">Based on 500+ reviews</p>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm text-angel-gray w-12">5 star</span>
+                            <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                <div class="gold-gradient h-2 rounded-full" style="width: 92%"></div>
+                            </div>
+                            <span class="text-sm text-angel-gray w-8">92%</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm text-angel-gray w-12">4 star</span>
+                            <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                <div class="gold-gradient h-2 rounded-full" style="width: 5%"></div>
+                            </div>
+                            <span class="text-sm text-angel-gray w-8">5%</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm text-angel-gray w-12">3 star</span>
+                            <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                <div class="gold-gradient h-2 rounded-full" style="width: 2%"></div>
+                            </div>
+                            <span class="text-sm text-angel-gray w-8">2%</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm text-angel-gray w-12">2 star</span>
+                            <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                <div class="gold-gradient h-2 rounded-full" style="width: 1%"></div>
+                            </div>
+                            <span class="text-sm text-angel-gray w-8">1%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section id="locations" class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-angel-pink-dark font-medium">Our Locations</span>
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold text-angel-dark mt-2">
+                    Visit Us Near You
+                </h2>
+                <p class="text-angel-gray mt-4 max-w-2xl mx-auto">
+                    With multiple locations across the city, premium beauty services are always within your reach.
+                </p>
+            </div>
+            
+            <!-- Locations Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Location 1 -->
+                <div class="location-card bg-white rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 bg-gray-200 relative">
+                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             alt="MG Road Location" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-angel-gold text-white px-3 py-1 rounded-full text-sm">
+                            Main Branch
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-angel-dark mb-2">Angel Beauty - MG Road</h3>
+                        <p class="text-angel-gray text-sm mb-4">
+                            <i class="fas fa-map-marker-alt mr-2 text-angel-pink-dark"></i>
+                            123, MG Road, Sector 15, Mumbai
+                        </p>
+                        <div class="flex items-center gap-4 mb-4 text-sm text-angel-gray">
+                            <span><i class="fas fa-clock mr-2 text-angel-pink-dark"></i>10 AM - 8 PM</span>
+                            <span><i class="fas fa-phone mr-2 text-angel-pink-dark"></i>+91 98765 43210</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openBookingForLocation('MG Road')" class="flex-1 btn-primary text-sm py-2">
+                                Book Here
+                            </button>
+                            <a href="tel:+919876543210" class="px-4 py-2 border border-angel-pink-dark text-angel-pink-dark rounded-full hover:bg-angel-pink-dark hover:text-white transition-all">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Location 2 -->
+                <div class="location-card bg-white rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 bg-gray-200 relative">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             alt="Andheri Location" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-angel-dark mb-2">Angel Beauty - Andheri</h3>
+                        <p class="text-angel-gray text-sm mb-4">
+                            <i class="fas fa-map-marker-alt mr-2 text-angel-pink-dark"></i>
+                            456, SV Road, Andheri West, Mumbai
+                        </p>
+                        <div class="flex items-center gap-4 mb-4 text-sm text-angel-gray">
+                            <span><i class="fas fa-clock mr-2 text-angel-pink-dark"></i>10 AM - 8 PM</span>
+                            <span><i class="fas fa-phone mr-2 text-angel-pink-dark"></i>+91 98765 43211</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openBookingForLocation('Andheri')" class="flex-1 btn-primary text-sm py-2">
+                                Book Here
+                            </button>
+                            <a href="tel:+919876543211" class="px-4 py-2 border border-angel-pink-dark text-angel-pink-dark rounded-full hover:bg-angel-pink-dark hover:text-white transition-all">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Location 3 -->
+                <div class="location-card bg-white rounded-2xl overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-48 bg-gray-200 relative">
+                        <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             alt="Powai Location" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-semibold text-angel-dark mb-2">Angel Beauty - Powai</h3>
+                        <p class="text-angel-gray text-sm mb-4">
+                            <i class="fas fa-map-marker-alt mr-2 text-angel-pink-dark"></i>
+                            789, Galleria Mall, Powai, Mumbai
+                        </p>
+                        <div class="flex items-center gap-4 mb-4 text-sm text-angel-gray">
+                            <span><i class="fas fa-clock mr-2 text-angel-pink-dark"></i>11 AM - 9 PM</span>
+                            <span><i class="fas fa-phone mr-2 text-angel-pink-dark"></i>+91 98765 43212</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openBookingForLocation('Powai')" class="flex-1 btn-primary text-sm py-2">
+                                Book Here
+                            </button>
+                            <a href="tel:+919876543212" class="px-4 py-2 border border-angel-pink-dark text-angel-pink-dark rounded-full hover:bg-angel-pink-dark hover:text-white transition-all">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Coming Soon -->
+            <div class="mt-12 bg-gradient-to-r from-angel-pink-light to-angel-gold-light rounded-2xl p-8 text-center" data-aos="fade-up">
+                <i class="fas fa-map-marked-alt text-4xl text-angel-dark mb-4"></i>
+                <h3 class="font-playfair text-2xl font-semibold text-angel-dark mb-2">Coming Soon</h3>
+                <p class="text-angel-gray mb-4">We're expanding to more locations near you!</p>
+                <div class="flex justify-center gap-4">
+                    <span class="bg-white px-4 py-2 rounded-full text-sm text-angel-dark">Bandra</span>
+                    <span class="bg-white px-4 py-2 rounded-full text-sm text-angel-dark">Juhu</span>
+                    <span class="bg-white px-4 py-2 rounded-full text-sm text-angel-dark">Marine Drive</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding bg-gradient-to-r from-angel-pink-dark to-angel-pink-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-64 h-64 bg-white rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-80 h-80 bg-white rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">
+                    Ready to Look Stunning?
+                </h2>
+                <p class="text-white/80 mb-8 text-lg" data-aos="fade-up" data-aos-delay="100">
+                    Book your appointment today and experience the angel difference. Limited slots available for this week!
+                </p>
+                <div class="flex flex-wrap justify-center gap-4" data-aos="fade-up" data-aos-delay="200">
+                    <button onclick="openBookingModal()" class="bg-white text-angel-pink-dark px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all">
+                        <i class="fas fa-calendar-plus mr-2"></i>Book Appointment
+                    </button>
+                    <a href="tel:+919876543210" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-angel-pink-dark transition-all">
+                        <i class="fas fa-phone mr-2"></i>Call Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-angel-pink-dark font-medium">Contact Us</span>
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold text-angel-dark mt-2">
+                    Get In Touch
+                </h2>
+                <p class="text-angel-gray mt-4 max-w-2xl mx-auto">
+                    Have questions? We'd love to hear from you. Reach out to us through any of these channels.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div data-aos="fade-right">
+                    <form class="bg-angel-pink-light rounded-2xl p-8" onsubmit="handleContactSubmit(event)">
+                        <h3 class="font-playfair text-2xl font-semibold text-angel-dark mb-6">Send us a Message</h3>
+                        
+                        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium text-angel-dark mb-2">Name</label>
+                                <input type="text" required 
+                                       class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-angel-pink-dark focus:ring-2 focus:ring-angel-pink-light outline-none transition-all"
+                                       placeholder="Your Name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-angel-dark mb-2">Phone</label>
+                                <input type="tel" required 
+                                       class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-angel-pink-dark focus:ring-2 focus:ring-angel-pink-light outline-none transition-all"
+                                       placeholder="Your Phone">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-angel-dark mb-2">Email</label>
+                            <input type="email" required 
+                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-angel-pink-dark focus:ring-2 focus:ring-angel-pink-light outline-none transition-all"
+                                   placeholder="your@email.com">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-angel-dark mb-2">Service Interested In</label>
+                            <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-angel-pink-dark focus:ring-2 focus:ring-angel-pink-light outline-none transition-all">
+                                <option>Select a service</option>
+                                <option>Hair Styling</option>
+                                <option>Hair Coloring</option>
+                                <option>Bridal Makeup</option>
+                                <option>Party Makeup</option>
+                                <option>Facial Treatment</option>
+                                <option>Full Bridal Package</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-angel-dark mb-2">Message</label>
+                            <textarea rows="4" 
+                                      class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-angel-pink-dark focus:ring-2 focus:ring-angel-pink-light outline-none transition-all"
+                                      placeholder="Tell us about your requirements..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-full">
+                            <i class="fas fa-paper-plane mr-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Info -->
+                <div data-aos="fade-left">
+                    <div class="space-y-6">
+                        <!-- Phone -->
+                        <div class="bg-white rounded-2xl p-6 shadow-lg flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-full bg-angel-pink-light flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-angel-pink-dark text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-angel-dark mb-1">Phone</h4>
+                                <p class="text-angel-gray text-sm mb-2">Call us for any inquiries</p>
+                                <a href="tel:+919876543210" class="text-angel-pink-dark font-medium hover:underline">+91 98765 43210</a>
+                                <p class="text-angel-gray text-sm mt-1">Mon - Sat: 10 AM - 8 PM</p>
+                            </div>
+                        </div>
+                        
+                        <!-- WhatsApp -->
+                        <div class="bg-white rounded-2xl p-6 shadow-lg flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fab fa-whatsapp text-green-500 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-angel-dark mb-1">WhatsApp</h4>
+                                <p class="text-angel-gray text-sm mb-2">Quick chat on WhatsApp</p>
+                                <a href="https://wa.me/919876543210" target="_blank" class="text-green-500 font-medium hover:underline">+91 98765 43210</a>
+                                <p class="text-angel-gray text-sm mt-1">Available 24/7</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Email -->
+                        <div class="bg-white rounded-2xl p-6 shadow-lg flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-full bg-angel-gold-light flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-angel-gold text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-angel-dark mb-1">Email</h4>
+                                <p class="text-angel-gray text-sm mb-2">Send us an email</p>
+                                <a href="mailto:info@angelbeautysalon.com" class="text-angel-pink-dark font-medium hover:underline">info@angelbeautysalon.com</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Address -->
+                        <div class="bg-white rounded-2xl p-6 shadow-lg flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-full bg-angel-pink-light flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-angel-pink-dark text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-angel-dark mb-1">Main Branch</h4>
+                                <p class="text-angel-gray text-sm">123, MG Road, Sector 15<br>Mumbai, Maharashtra 400001</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="mt-8">
+                        <h4 class="font-semibold text-angel-dark mb-4">Follow Us</h4>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-12 h-12 rounded-full bg-angel-pink-light flex items-center justify-center text-angel-pink-dark hover:bg-angel-pink-dark hover:text-white transition-all">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 rounded-full bg-angel-pink-light flex items-center justify-center text-angel-pink-dark hover:bg-angel-pink-dark hover:text-white transition-all">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 rounded-full bg-angel-pink-light flex items-center justify-center text-angel-pink-dark hover:bg-angel-pink-dark hover:text-white transition-all">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 rounded-full bg-angel-pink-light flex items-center justify-center text-angel-pink-dark hover:bg-angel-pink-dark hover:text-white transition-all">
+                                <i class="fab fa-pinterest"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-angel-dark text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center">
+                            <span class="text-white font-playfair text-xl font-bold">A</span>
+                        </div>
+                        <div>
+                            <h3 class="font-playfair text-xl font-semibold">Angel Beauty</h3>
+                            <p class="text-xs text-gray-400">Premium Salon</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Your trusted destination for premium beauty services. Experience the angel difference today.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-angel-pink-light transition-colors text-sm">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-angel-pink-light transition-colors text-sm">About Us</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-angel-pink-light transition-colors text-sm">Services</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-angel-pink-light transition-colors text-sm">Gallery</a></li>
+                        <li><a href="#locations" class="text-gray-400 hover:text-angel-pink-light transition-colors text-sm">Locations</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#services" class="text-gray-400 hover:text-angel-pink-light transition-colors text-sm">Hair Styling</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-angel-pink-light transition-colors text-sm">Bridal Makeup</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-angel-pink-light transition-colors text-sm">Facial Treatments</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-angel-pink-light transition-colors text-sm">Party Makeup</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-angel-pink-light transition-colors text-sm">Full Bridal Package</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-map-marker-alt text-angel-pink-light"></i>
+                            MG Road, Mumbai
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-phone text-angel-pink-light"></i>
+                            +91 98765 43210
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-envelope text-angel-pink-light"></i>
+                            info@angelbeautysalon.com
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-400 text-sm">
+                    © 2024 Angel Beauty Salon. All rights reserved.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-gray-400 hover:text-angel-pink-light text-sm">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-angel-pink-light text-sm">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/919876543210" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-content p-0">
+            <div class="bg-gradient-to-r from-angel-pink-dark to-angel-pink p-6 rounded-t-2xl">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h3 class="font-playfair text-2xl font-semibold text-white">Book Appointment</h3>
+                        <p class="text-white/80 text-sm">Select your preferences below</p>
+                    </div>
+                    <button onclick="closeBookingModal()" class="text-white hover:text-gray-200">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <!-- Progress Steps -->
+                <div class="flex justify-between mb-8 step-indicator" id="bookingSteps">
+                    <div class="flex flex-col items-center">
+                        <div class="step-dot active" id="step1Dot">1</div>
+                        <span class="text-xs mt-2 text-angel-gray">Location</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="step-dot" id="step2Dot">2</div>
+                        <span class="text-xs mt-2 text-angel-gray">Service</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="step-dot" id="step3Dot">3</div>
+                        <span class="text-xs mt-2 text-angel-gray">Staff</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="step-dot" id="step4Dot">4</div>
+                        <span class="text-xs mt-2 text-angel-gray">Time</span>
+                    </div>
+                </div>
+                
+                <!-- Step 1: Location -->
+                <div id="step1" class="booking-step">
+                    <h4 class="font-semibold text-angel-dark mb-4">Select Location</h4>
+                    <div class="space-y-3">
+                        <button onclick="selectLocation('MG Road')" class="location-option w-full p-4 border border-gray-200 rounded-xl hover:border-angel-pink-dark transition-all flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-map-marker-alt text-angel-pink-dark"></i>
+                                <div class="text-left">
+                                    <p class="font-medium text-angel-dark">MG Road Branch</p>
+                                    <p class="text-xs text-angel-gray">123, MG Road, Sector 15</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-right text-angel-gray"></i>
+                        </button>
+                        <button onclick="selectLocation('Andheri')" class="location-option w-full p-4 border border-gray-200 rounded-xl hover:border-angel-pink-dark transition-all flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-map-marker-alt text-angel-pink-dark"></i>
+                                <div class="text-left">
+                                    <p class="font-medium text-angel-dark">Andheri Branch</p>
+                                    <p class="text-xs text-angel-gray">456, SV Road, Andheri West</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-right text-angel-gray"></i>
+                        </button>
+                        <button onclick="selectLocation('Powai')" class="location-option w-full p-4 border border-gray-200 rounded-xl hover:border-angel-pink-dark transition-all flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-map-marker-alt text-angel-pink-dark"></i>
+                                <div class="text-left">
+                                    <p class="font-medium text-angel-dark">Powai Branch</p>
+                                    <p class="text-xs text-angel-gray">789, Galleria Mall, Powai</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-right text-angel-gray"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Service -->
+                <div id="step2" class="booking-step hidden">
+                    <h4 class="font-semibold text-angel-dark mb-4">Select Service</h4>
+                    <div class="space-y-3" id="serviceOptions">
+                        <!-- Services will be populated by JS -->
+                    </div>
+                    <button onclick="goToStep(1)" class="mt-4 text-angel-pink-dark text-sm hover:underline">
+                        <i class="fas fa-arrow-left mr-1"></i> Back
+                    </button>
+                </div>
+                
+                <!-- Step 3: Staff -->
+                <div id="step3" class="booking-step hidden">
+                    <h4 class="font-semibold text-angel-dark mb-4">Select Staff Member</h4>
+                    <div class="grid grid-cols-2 gap-3" id="staffOptions">
+                        <button onclick="selectStaff('Any Available')" class="staff-card p-4 rounded-xl text-center">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                                 alt="Any Staff" class="w-16 h-16 rounded-full mx-auto mb-2 object-cover">
+                            <p class="font-medium text-angel-dark text-sm">Any Available</p>
+                            <p class="text-xs text-angel-gray">First available</p>
+                        </button>
+                        <button onclick="selectStaff('Priya Sharma')" class="staff-card p-4 rounded-xl text-center">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                                 alt="Priya Sharma" class="w-16 h-16 rounded-full mx-auto mb-2 object-cover">
+                            <p class="font-medium text-angel-dark text-sm">Priya Sharma</p>
+                            <p class="text-xs text-angel-gray">Bridal Expert</p>
+                        </button>
+                        <button onclick="selectStaff('Anjali Patel')" class="staff-card p-4 rounded-xl text-center">
+                            <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                                 alt="Anjali Patel" class="w-16 h-16 rounded-auto mx-auto mb-2 object-cover">
+                            <p class="font-medium text-angel-dark text-sm">Anjali Patel</p>
+                            <p class="text-xs text-angel-gray">Hair Stylist</p>
+                        </button>
+                        <button onclick="selectStaff('Neha Singh')" class="staff-card p-4 rounded-xl text-center">
+                            <img src="https://images.unsplash.com/photo-1598550874175-4d0ef436c909?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                                 alt="Neha Singh" class="w-16 h-16 rounded-full mx-auto mb-2 object-cover">
+                            <p class="font-medium text-angel-dark text-sm">Neha Singh</p>
+                            <p class="text-xs text-angel-gray">Makeup Artist</p>
+                        </button>
+                    </div>
+                    <button onclick="goToStep(2)" class="mt-4 text-angel-pink-dark text-sm hover:underline">
+                        <i class="fas fa-arrow-left mr-1"></i> Back
+                    </button>
+                </div>
+                
+                <!-- Step 4: Date & Time -->
+                <div id="step4" class="booking-step hidden">
+                    <h4 class="font-semibold text-angel-dark mb-4">Select Date & Time</h4>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-angel-dark mb-2">Date</label>
+                        <input type="text" id="bookingDate" 
+                               class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-angel-pink-dark focus:ring-2 focus:ring-angel-pink-light outline-none"
+                               placeholder="Select date">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-angel-dark mb-2">Available Time Slots</label>
+                        <div class="grid grid-cols-3 gap-2" id="timeSlots">
+                            <button class="time-slot" onclick="selectTime(this, '10:00 AM')">10:00 AM</button>
+                            <button class="time-slot" onclick="selectTime(this, '11:00 AM')">11:00 AM</button>
+                            <button class="time-slot" onclick="selectTime(this, '12:00 PM')">12:00 PM</button>
+                            <button class="time-slot" onclick="selectTime(this, '02:00 PM')">02:00 PM</button>
+                            <button class="time-slot" onclick="selectTime(this, '03:00 PM')">03:00 PM</button>
+                            <button class="time-slot" onclick="selectTime(this, '04:00 PM')">04:00 PM</button>
+                            <button class="time-slot" onclick="selectTime(this, '05:00 PM')">05:00 PM</button>
+                            <button class="time-slot" onclick="selectTime(this, '06:00 PM')">06:00 PM</button>
+                            <button class="time-slot unavailable" disabled>07:00 PM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-angel-dark mb-2">Your Details</label>
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <input type="text" id="customerName" required
+                                   class="px-4 py-3 rounded-lg border border-gray-300 focus:border-angel-pink-dark focus:ring-2 focus:ring-angel-pink-light outline-none"
+                                   placeholder="Your Name">
+                            <input type="tel" id="customerPhone" required
+                                   class="px-4 py-3 rounded-lg border border-gray-300 focus:border-angel-pink-dark focus:ring-2 focus:ring-angel-pink-light outline-none"
+                                   placeholder="Phone Number">
+                        </div>
+                    </div>
+                    
+                    <button onclick="goToStep(3)" class="mb-2 text-angel-pink-dark text-sm hover:underline">
+                        <i class="fas fa-arrow-left mr-1"></i> Back
+                    </button>
+                    
+                    <button onclick="submitBooking()" class="btn-primary w-full">
+                        <i class="fas fa-check-circle mr-2"></i>Confirm Booking
+                    </button>
+                    
+                    <p class="text-xs text-angel-gray text-center mt-3">
+                        <i class="fas fa-info-circle mr-1"></i> Booking requires admin approval. You'll receive a confirmation call.
+                    </p>
+                </div>
+                
+                <!-- Booking Summary (shown after submission) -->
+                <div id="bookingSummary" class="hidden text-center py-8">
+                    <div class="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-check text-green-500 text-4xl"></i>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-semibold text-angel-dark mb-2">Booking Submitted!</h3>
+                    <p class="text-angel-gray mb-6">Your appointment request has been submitted. Our team will contact you shortly to confirm.</p>
+                    
+                    <div class="bg-angel-pink-light rounded-xl p-4 text-left mb-6">
+                        <h4 class="font-semibold text-angel-dark mb-2">Booking Details:</h4>
+                        <p class="text-sm text-angel-gray"><span class="font-medium">Location:</span> <span id="summaryLocation">-</span></p>
+                        <p class="text-sm text-angel-gray"><span class="font-medium">Service:</span> <span id="summaryService">-</span></p>
+                        <p class="text-sm text-angel-gray"><span class="font-medium">Staff:</span> <span id="summaryStaff">-</span></p>
+                        <p class="text-sm text-angel-gray"><span class="font-medium">Date & Time:</span> <span id="summaryDateTime">-</span></p>
+                    </div>
+                    
+                    <button onclick="closeBookingModal()" class="btn-primary">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            offset: 100,
+            once: true
+        });
+        
+        // Initialize Date Picker
+        flatpickr("#bookingDate", {
+            minDate: "today",
+            dateFormat: "d F, Y",
+            disableMobile: "true"
+        });
+        
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+        
+        // Scroll to Top
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+        
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.pageYOffset > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.remove('py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+        
+        // Service Filtering
+        function filterServices(category) {
+            const cards = document.querySelectorAll('[data-category]');
+            const buttons = document.querySelectorAll('.service-filter');
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-angel-dark', 'text-white');
+                btn.classList.add('bg-white', 'text-angel-gray');
+            });
+            
+            event.target.classList.remove('bg-white', 'text-angel-gray');
+            event.target.classList.add('bg-angel-dark', 'text-white');
+            
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeIn 0.5s ease';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // Gallery Filtering
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const buttons = document.querySelectorAll('.gallery-filter');
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-angel-dark', 'text-white');
+                btn.classList.add('bg-angel-pink-light', 'text-angel-gray');
+            });
+            
+            event.target.classList.remove('bg-angel-pink-light', 'text-angel-gray');
+            event.target.classList.add('bg-angel-dark', 'text-white');
+            
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                    item.style.animation = 'fadeIn 0.5s ease';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // Booking Modal Functions
+        let bookingData = {
+            location: '',
+            service: '',
+            servicePrice: '',
+            staff: '',
+            date: '',
+            time: '',
+            name: '',
+            phone: ''
+        };
+        
+        const services = [
+            { name: 'Hair Styling', price: '₹500 - ₹2000', duration: '30-90 min' },
+            { name: 'Hair Coloring', price: '₹1500 - ₹8000', duration: '60-180 min' },
+            { name: 'Bridal Makeup', price: '₹15000 - ₹50000', duration: '2-4 hours' },
+            { name: 'Party Makeup', price: '₹2000 - ₹8000', duration: '45-90 min' },
+            { name: 'Facial Treatment', price: '₹1000 - ₹5000', duration: '45-60 min' },
+            { name: 'Full Bridal Package', price: '₹25000 - ₹75000', duration: 'Full Day' },
+            { name: 'Hair Spa', price: '₹800 - ₹3000', duration: '30-60 min' },
+            { name: 'Manicure & Pedicure', price: '₹500 - ₹2000', duration: '30-60 min' },
+            { name: 'Mehandi', price: '₹500 - ₹5000', duration: '30-180 min' }
+        ];
+        
+        function openBookingModal() {
+            document.getElementById('bookingModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            resetBooking();
+        }
+        
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        function resetBooking() {
+            bookingData = { location: '', service: '', servicePrice: '', staff: '', date: '', time: '', name: '', phone: '' };
+            goToStep(1);
+            document.getElementById('bookingSummary').classList.add('hidden');
+            document.querySelectorAll('.booking-step').forEach(step => step.classList.remove('hidden'));
+            
+            // Reset time slots
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+        }
+        
+        function openServiceBooking(serviceName, price) {
+            bookingData.service = serviceName;
+            bookingData.servicePrice = price;
+            openBookingModal();
+            // Skip to service selection if location is already known
+            setTimeout(() => {
+                const serviceOptions = document.getElementById('serviceOptions');
+                serviceOptions.innerHTML = services.map(s => `
+                    <button onclick="selectService('${s.name}', '${s.price}')" class="service-option w-full p-4 border border-gray-200 rounded-xl hover:border-angel-pink-dark transition-all flex items-center justify-between ${s.name === serviceName ? 'border-angel-pink-dark bg-angel-pink-light' : ''}">
+                        <div class="text-left">
+                            <p class="font-medium text-angel-dark">${s.name}</p>
+                            <p class="text-xs text-angel-gray">${s.duration}</p>
+                        </div>
+                        <span class="text-angel-pink-dark font-medium">${s.price}</span>
+                    </button>
+                `).join('');
+            }, 100);
+        }
+        
+        function openBookingForLocation(location) {
+            bookingData.location = location;
+            openBookingModal();
+            setTimeout(() => selectLocation(location), 100);
+        }
+        
+        function selectLocation(location) {
+            bookingData.location = location;
+            updateLocationOptions(location);
+            goToStep(2);
+            populateServices();
+        }
+        
+        function updateLocationOptions(selected) {
+            document.querySelectorAll('.location-option').forEach(btn => {
+                if (btn.textContent.includes(selected)) {
+                    btn.classList.add('border-angel-pink-dark', 'bg-angel-pink-light');
+                } else {
+                    btn.classList.remove('border-angel-pink-dark', 'bg-angel-pink-light');
+                }
+            });
+        }
+        
+        function selectService(service, price) {
+            bookingData.service = service;
+            bookingData.servicePrice = price;
+            
+            document.querySelectorAll('.service-option').forEach(btn => {
+                btn.classList.remove('border-angel-pink-dark', 'bg-angel-pink-light');
+                if (btn.textContent.includes(service)) {
+                    btn.classList.add('border-angel-pink-dark', 'bg-angel-pink-light');
+                }
+            });
+            
+            setTimeout(() => goToStep(3), 300);
+        }
+        
+        function selectStaff(staff) {
+            bookingData.staff = staff;
+            
+            document.querySelectorAll('.staff-card').forEach(btn => {
+                btn.classList.remove('selected');
+                if (btn.textContent.includes(staff)) {
+                    btn.classList.add('selected');
+                }
+            });
+            
+            setTimeout(() => goToStep(4), 300);
+        }
+        
+        function selectTime(element, time) {
+            if (element.classList.contains('unavailable')) return;
+            
+            document.querySelectorAll('.time-slot').forEach(slot => slot.classList.remove('selected'));
+            element.classList.add('selected');
+            bookingData.time = time;
+        }
+        
+        function populateServices() {
+            const serviceOptions = document.getElementById('serviceOptions');
+            serviceOptions.innerHTML = services.map(s => `
+                <button onclick="selectService('${s.name}', '${s.price}')" class="service-option w-full p-4 border border-gray-200 rounded-xl hover:border-angel-pink-dark transition-all flex items-center justify-between">
+                    <div class="text-left">
+                        <p class="font-medium text-angel-dark">${s.name}</p>
+                        <p class="text-xs text-angel-gray">${s.duration}</p>
+                    </div>
+                    <span class="text-angel-pink-dark font-medium">${s.price}</span>
+                </button>
+            `).join('');
+        }
+        
+        function goToStep(step) {
+            // Update dots
+            for (let i = 1; i <= 4; i++) {
+                const dot = document.getElementById('step' + i + 'Dot');
+                if (i < step) {
+                    dot.classList.add('completed');
+                    dot.classList.remove('active');
+                    dot.innerHTML = '<i class="fas fa-check"></i>';
+                } else if (i === step) {
+                    dot.classList.add('active');
+                    dot.classList.remove('completed');
+                    dot.innerHTML = i;
+                } else {
+                    dot.classList.remove('active', 'completed');
+                    dot.innerHTML = i;
+                }
+            }
+            
+            // Show/hide steps
+            document.querySelectorAll('.booking-step').forEach((s, index) => {
+                if (index + 1 === step) {
+                    s.classList.remove('hidden');
+                } else {
+                    s.classList.add('hidden');
+                }
+            });
+        }
+        
+        function submitBooking() {
+            bookingData.date = document.getElementById('bookingDate').value;
+            bookingData.name = document.getElementById('customerName').value;
+            bookingData.phone = document.getElementById('customerPhone').value;
+            
+            if (!bookingData.location || !bookingData.service || !bookingData.date || !bookingData.time || !bookingData.name || !bookingData.phone) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Hide all steps
+            document.querySelectorAll('.booking-step').forEach(step => step.classList.add('hidden'));
+            
+            // Update summary
+            document.getElementById('summaryLocation').textContent = bookingData.location;
+            document.getElementById('summaryService').textContent = bookingData.service;
+            document.getElementById('summaryStaff').textContent = bookingData.staff;
+            document.getElementById('summaryDateTime').textContent = bookingData.date + ' at ' + bookingData.time;
+            
+            // Show summary
+            document.getElementById('bookingSummary').classList.remove('hidden');
+            
+            // In a real implementation, you would send this data to a server
+            console.log('Booking submitted:', bookingData);
+        }
+        
+        // Contact Form Handler
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            event.target.reset();
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('bookingModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeBookingModal();
+            }
+        });
+    </script>
+</body>
+</html>
